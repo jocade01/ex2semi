@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Performance index{% endblock %}
+
+{% block body %}
+    <h1>Performance index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Datetime</th>
+                <th>Duration</th>
+                <th>Price</th>
+                {% if app.user %}
+                <th>actions</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+        {% for performance in performances %}
+            <tr {% if performance.datetime < date() %} style="color: grey" {% endif %}>
+                <td>{{ performance.artist.name }}</td>
+                <td>{{ performance.datetime ? performance.datetime|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ performance.duration }}</td>
+                <td>
+                    {% if performance.datetime < date() %}
+                    Finalizada
+                    {% else %}
+                    {{ performance.price }}
+                        {% endif %}</td>
+                {% if app.user %}
+                <td>
+                    <a href="{{ path('app_performance_edit', {'id': performance.id}) }}">edit</a>
+                    <a href="{{ path('app_performance_delete', {'id': performance.id}) }}">delete</a>
+                </td>
+                {% endif %}
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_performance_new') }}">Create new</a>
+{% endblock %}
